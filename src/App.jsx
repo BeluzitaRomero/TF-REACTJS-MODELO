@@ -11,6 +11,9 @@ import { AdminLayout } from "./layouts/AdminLayout";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 import { Dashboard } from "./components/adminComponents/Dashboard/Dashboard";
 import { Login } from "./components/Login/Login";
+import { ProductFormContainerDual } from "./components/adminComponents/opcionales/ProductFormDual/ProductFormContainerDual";
+import { ProductAdminListContainer } from "./components/adminComponents/opcionales/ProductAdminList/ProductAdminListContainer";
+import { DashboardFull } from "./components/adminComponents/opcionales/DashboardFull/DashboardFull";
 
 function App() {
   return (
@@ -40,8 +43,15 @@ function App() {
           {/* Si el admin esta logueado, redirige a la ruta /admin/dashboard */}
           <Route index element={<Navigate to={"dashboard"} />} />
           <Route path="dashboard" element={<Dashboard />} />
-
           <Route path="products/new" element={<ProductFormContainer />} />
+
+          {/* Opcionales */}
+          {/* <Route path="dashboard" element={<DashboardFull />} /> */}
+          {/* <Route path="products" element={<ProductAdminListContainer />} /> */}
+          {/* <Route
+            path="products/edit/:id"
+            element={<ProductFormContainerDual />}
+          /> */}
           <Route path="products/success/:id" element={<ProductSuccess />} />
         </Route>
       </Routes>

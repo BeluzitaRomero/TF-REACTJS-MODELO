@@ -20,6 +20,14 @@ export const validateProduct = (product) => {
   if (!product.file) {
     errors.file = "Debes seleccionar una imagen";
   }
-
   return errors;
+
+  //Si tuviera el caso de que ahora el form hace alta y edit
+  //Agregamos "&& !product.image", ya que file es el archivo
+  //Seleccionado por el usuario desde el explorador de archivos
+  //product.image es la url cuando la imagen viene desde la ddbb
+
+  // if (!product.file && !product.image) {
+  //   errors.file = "Debes seleccionar una imagen";
+  // }
 };
